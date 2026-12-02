@@ -1,0 +1,225 @@
+{
+  "logoSha256": "3b419ffe0717f028b0257a59bc9c058e6004531ea4d90dea11fdd46b97b80f0e",
+  "cases": [
+    {
+      "name": "complete_once",
+      "action": "complete_text",
+      "input": {
+        "prompt": "Summarize: Our team shipped the update on Tuesday.",
+        "confirmed": true
+      },
+      "route": "/glm/chat/completions",
+      "request": {
+        "model": "glm-5-turbo",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Summarize: Our team shipped the update on Tuesday."
+          }
+        ],
+        "max_tokens": 1024,
+        "stream": false
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "model": "glm-5-turbo",
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "The update shipped on Tuesday.",
+                "reasoning_content": "fixture reasoning"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 14,
+            "completion_tokens": 7
+          },
+          "trace_id": "fixture-trace"
+        }
+      },
+      "expected": {
+        "answer": "The update shipped on Tuesday.",
+        "requestedModel": "glm-5-turbo",
+        "reportedModel": "glm-5-turbo",
+        "finishReason": "stop",
+        "promptTokens": 14,
+        "completionTokens": 7,
+        "traceId": "fixture-trace"
+      },
+      "error": null
+    },
+    {
+      "name": "length_limited",
+      "action": "complete_text",
+      "input": {
+        "prompt": "Length fixture.",
+        "confirmed": true
+      },
+      "route": "/glm/chat/completions",
+      "request": {
+        "model": "glm-5-turbo",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Length fixture."
+          }
+        ],
+        "max_tokens": 1024,
+        "stream": false
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "model": "glm-5-turbo",
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "A partial answer.",
+                "reasoning_content": "fixture reasoning"
+              },
+              "finish_reason": "length"
+            }
+          ],
+          "usage": null,
+          "trace_id": "fixture-trace"
+        }
+      },
+      "expected": {
+        "answer": "A partial answer.",
+        "requestedModel": "glm-5-turbo",
+        "reportedModel": "glm-5-turbo",
+        "finishReason": "length",
+        "promptTokens": null,
+        "completionTokens": null,
+        "traceId": "fixture-trace"
+      },
+      "error": null
+    },
+    {
+      "name": "unexpected_model",
+      "action": "complete_text",
+      "input": {
+        "prompt": "Model mismatch fixture.",
+        "confirmed": true
+      },
+      "route": "/glm/chat/completions",
+      "request": {
+        "model": "glm-5-turbo",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Model mismatch fixture."
+          }
+        ],
+        "max_tokens": 1024,
+        "stream": false
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "model": "unexpected",
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "Unverified answer.",
+                "reasoning_content": "fixture reasoning"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": null,
+          "trace_id": "fixture-trace"
+        }
+      },
+      "expected": null,
+      "error": "unexpected model"
+    },
+    {
+      "name": "no_final_text",
+      "action": "complete_text",
+      "input": {
+        "prompt": "Missing answer fixture.",
+        "confirmed": true
+      },
+      "route": "/glm/chat/completions",
+      "request": {
+        "model": "glm-5-turbo",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Missing answer fixture."
+          }
+        ],
+        "max_tokens": 1024,
+        "stream": false
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "model": "glm-5-turbo",
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": null,
+                "reasoning_content": "fixture reasoning"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": null,
+          "trace_id": "fixture-trace"
+        }
+      },
+      "expected": null,
+      "error": "usable final text completion"
+    },
+    {
+      "name": "rate_limited_once",
+      "action": "complete_text",
+      "input": {
+        "prompt": "Rate limit fixture.",
+        "confirmed": true
+      },
+      "route": "/glm/chat/completions",
+      "request": {
+        "model": "glm-5-turbo",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Rate limit fixture."
+          }
+        ],
+        "max_tokens": 1024,
+        "stream": false
+      },
+      "response": {
+        "status": 429,
+        "body": {
+          "error": "fixture rate limit"
+        }
+      },
+      "expected": null,
+      "error": "HTTP 429"
+    },
+    {
+      "name": "requires_confirmation",
+      "action": "complete_text",
+      "input": {
+        "prompt": "Unconfirmed fixture.",
+        "confirmed": false
+      },
+      "route": "/glm/chat/completions",
+      "request": null,
+      "response": null,
+      "expected": null,
+      "error": "Confirm the billable request"
+    }
+  ]
+}
